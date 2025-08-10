@@ -1,0 +1,693 @@
+:root {
+    --gray-200: hsl(0, 0%, 85%);
+    --title-font: "Josefin Sans", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Alata", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+body {
+    width: 100%;
+    position: relative;
+}
+
+main {
+    overflow-x: hidden;
+}
+
+header {
+    padding: 2rem 5%;
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+.logo {
+    width: 15rem;
+    aspect-ratio: 2;
+    background-image: url('./images/logo.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+section {
+    min-height: 100dvh;
+}
+
+h3 {
+    font-family: var(--title-font);
+    text-transform: uppercase;
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 110%;
+}
+
+header a {
+    font-size: 1.5rem;
+    color: white;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+header a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+header a:hover::after {
+    width: 100%;
+}
+
+.hero-container {
+    margin-top: -10rem;
+}
+
+.hero-banner {
+    width: 100%;
+    height: 100dvh;
+    background-image: url('./images/desktop/image-hero.jpg');
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.hero-text {
+    border: 2px solid white;
+    padding: 2rem;
+    font-family: var(--title-font);
+    text-transform: uppercase;
+    font-size: 5rem;
+    color: white;
+    max-width: 55%;
+    font-weight: 300;
+    line-height: 110%;
+    margin-top: 3rem;
+}
+
+.about-container {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    padding: 0 5%;
+    align-items: center;
+}
+
+.about-img {
+    width: 45.5rem;
+    height: 31.25rem;
+    background-image: url('./images/desktop/image-interactive.jpg');
+    background-repeat: no-repeat;
+    z-index: 1;
+    position: relative;
+}
+
+.about-text {
+    width: 40rem;
+    padding: 12% 0 0 12%;
+    background-color: white;
+    position: absolute;
+    bottom: -10%;
+    right: -70%;
+    z-index: 2;
+}
+
+.about-text p {
+    margin-top: 2rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.creations-container {
+    padding: 0 5%;
+    margin: 25vh 0;
+}
+
+.creations-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+}
+
+.creations-header button {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 2px solid black;
+    text-transform: uppercase;
+    font-family: "Alata", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.creations-header button:hover {
+    background-color: black;
+    color: white;
+}
+
+.creations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.card {
+    width: 100%;
+    height: 80dvh;
+    background-size: cover;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card:hover::before {
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
+}
+
+.card:hover p {
+    color: black;
+}
+
+#deep-earth {
+    background-image: url('./images/desktop/image-deep-earth.jpg');
+}
+
+#night-arcade {
+    background-image: url('./images/desktop/image-night-arcade.jpg');
+}
+
+#soccer-team {
+    background-image: url('./images/desktop/image-soccer-team.jpg');
+}
+
+#the-grid {
+    background-image: url('./images/desktop/image-grid.jpg');
+}
+
+#from-up-above {
+    background-image: url('./images/desktop/image-from-above.jpg');
+}
+
+#pocket-borealis {
+    background-image: url('./images/desktop/image-pocket-borealis.jpg');
+}
+
+#the-curiosity {
+    background-image: url('./images/desktop/image-curiosity.jpg');
+}
+
+#make-it-fisheye {
+    background-image: url('./images/desktop/image-fisheye.jpg');
+}
+
+.card p {
+    max-width: 80%;
+    position: absolute;
+    bottom: 0;
+    font-size: 3rem;
+    font-family: var(--title-font);
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 2rem;
+    color: white;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+footer {
+    width: 100%;
+    background-color: black;
+    padding: 2rem 5%;
+}
+
+.top-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.bottom-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bottom-footer ul {
+    gap: 2rem;
+}
+
+.bottom-footer a {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.bottom-footer a:hover {
+    color: var(--gray-200);
+}
+
+.bottom-footer p {
+    color: var(--gray-200);
+}
+
+.nav-icons img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.nav-icons:hover img {
+    transform: scale(1.2);
+}
+
+.attribution {
+    position: fixed;
+    font-size: 0.8rem;
+    text-align: center;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(0.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border-radius: 0.5rem;
+    box-shadow: 1px 5px 5px 1px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    z-index: 3;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+    font-weight: bolder;
+}
+
+/* Classes para elementos ocultos inicialmente */
+.fade-in-element {
+    opacity: 0;
+    transition: all 0.8s ease-out;
+}
+
+.fade-in-element.visible {
+    opacity: 1;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease-out;
+}
+
+.fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+    animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease-out;
+}
+
+.fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+    animation: fadeInRight 0.8s ease-out forwards;
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease-out;
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+    animation: scaleIn 0.6s ease-out forwards;
+}
+
+/* Animação especial para cards com delay escalonado */
+.card-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.card-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delays para criar efeito cascata nos cards */
+.card-animate:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.card-animate:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.card-animate:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.card-animate:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+.card-animate:nth-child(5) {
+    transition-delay: 0.1s;
+}
+
+.card-animate:nth-child(6) {
+    transition-delay: 0.2s;
+}
+
+.card-animate:nth-child(7) {
+    transition-delay: 0.3s;
+}
+
+.card-animate:nth-child(8) {
+    transition-delay: 0.4s;
+}
+
+.menu-mobile {
+    display: none;
+}
+
+.creations-container-button {
+    display: none;
+
+}
+
+.desktop-hide {
+    display: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .about-text {
+        left: 6rem;
+        bottom: -30%;
+    }
+
+    .creations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .logo {
+        z-index: 2;
+    }
+
+    .inner-ul {
+        position: fixed;
+        width: 100%;
+        height: 100dvh;
+        background-color: black;
+        padding: 30dvh 0;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-left: 1rem;
+        top: 0;
+        right: -100%;
+        transition: 1s;
+    }
+
+    .inner-ul.mobile-show {
+        display: flex;
+        right: 0;
+    }
+
+    header ul li a {
+        font-family: var(--title-font);
+        text-transform: uppercase;
+        font-weight: 300;
+        font-size: 2rem;
+    }
+
+    .menu-mobile {
+        display: flex;
+        width: 2rem;
+        aspect-ratio: 1;
+        background-image: url('./images/icon-hamburger.svg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-color: transparent;
+        border: none;
+        z-index: 1;
+    }
+
+    .menu-mobile.open-menu {
+        background-image: url('./images/icon-close.svg');
+    }
+
+    .hero-banner {
+        background-image: url('./images/mobile/image-hero.jpg');
+    }
+
+    .hero-text {
+        max-width: 100%;
+        font-size: 3rem;
+    }
+
+    .about-container {
+        align-items: baseline;
+    }
+
+    .about-img {
+        width: 90dvw;
+        background-size: contain;
+    }
+
+    .about-text {
+        left: 0;
+        bottom: -20%;
+        padding: 0;
+        width: 100%;
+        text-align: center;
+        line-height: 170%;
+    }
+
+    .about-text h3 {
+        font-size: 2rem;
+    }
+
+    .about-text p {
+        padding: 0 2rem;
+    }
+
+    .creations-container {
+        margin-top: -15vh;
+        position: relative;
+    }
+
+    .creations-header h3 {
+        font-size: 2rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .creations-header button {
+        display: none;
+    }
+
+    .creations-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .card {
+        height: 20dvh;
+    }
+
+    #deep-earth {
+        background-image: url('./images/mobile/image-deep-earth.jpg');
+    }
+
+    #night-arcade {
+        background-image: url('./images/mobile/image-night-arcade.jpg');
+    }
+
+    #soccer-team {
+        background-image: url('./images/mobile/image-soccer-team.jpg');
+    }
+
+    #the-grid {
+        background-image: url('./images/mobile/image-grid.jpg');
+    }
+
+    #from-up-above {
+        background-image: url('./images/mobile/image-from-above.jpg');
+    }
+
+    #pocket-borealis {
+        background-image: url('./images/mobile/image-pocket-borealis.jpg');
+    }
+
+    #the-curiosity {
+        background-image: url('./images/mobile/image-curiosity.jpg');
+    }
+
+    #make-it-fisheye {
+        background-image: url('./images/mobile/image-fisheye.jpg');
+    }
+
+    .card p {
+        max-width: 60%;
+        font-size: 2rem;
+        font-weight: 300;
+    }
+
+    .creations-container-button {
+        display: flex;
+        padding: 1rem 2.5rem;
+        background: transparent;
+        border: 2px solid black;
+        text-transform: uppercase;
+        font-family: "Alata", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.3rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 0 auto;
+        margin-top: 5vh;
+    }
+
+    .top-footer {
+        width: 100%;
+        display: flex;
+        align-self: center;
+        justify-content: center;
+    }
+
+    .top-footer ul {
+        display: none;
+    }
+
+    .bottom-footer ul {
+        width: 100%;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .bottom-footer p {
+        display: none;
+    }
+
+    .desktop-hide {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        margin-top: 3rem;
+        color: var(--gray-200);
+    }
+}
